@@ -1,9 +1,71 @@
+<style>
+  #sidebar {
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    z-index: auto;
+    padding-top: 60px;
+  }
+  #sidebar a {
+    padding: 8px 8px 8px 32px;
+    display: block;
+    text-decoration: none;
+    color: #818181;
+  }
+  #sidebar a:hover {
+    color: #fff;
+    text-decoration: underline;
+    transition: 0.5s;
+  }
+  #main {
+    margin-left: 0;
+  }
+  #sidebar-button {
+    background-color: #111;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+  }
+
+  #sidebar-button:hover {
+    background-color: #444;
+    transition: 0.3s;
+  }
+  /*.close-btn:hover {
+    background-color: #444;
+  }*/
+</style>
+
 <div id="sidebar">
-  <a href="javascript:void(0)">&9776;</a>
-  <a>Home</a>
-  <a>Products</a>
-  <a>Offers and Bundles</a>
-  <a>Contact</a>
+  <a
+    href="javascript:void(0)"
+    onclick="closeNav()"
+    style="position: absolute; right: 20px; top: 0; font-size: 36px"
+    class="close-btn"
+    >&times;</a
+  >
+  <a href="#">Home</a>
+  <a href="#">Products</a>
+  <a href="#">Offers and Bundles</a>
+  <a href="#">Contact</a>
 </div>
 
-<div id="main"></div>
+<div id="main">
+  <button id="sidebar-button" onclick="openNav()">&#9776; Sidebar</button>
+</div>
+
+<script>
+  function openNav() {
+    document.getElementById("sidebar").style.width = "200px";
+    document.getElementById("main").style.marginLeft = "200px";
+  }
+  function closeNav() {
+    document.getElementById("sidebar").style.width = "0";
+    document.getElementById("main").style.marginLeft = "0";
+  }
+</script>
